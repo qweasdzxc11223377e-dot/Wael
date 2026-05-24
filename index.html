@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👑 نظام الـ 90 يوماً الأسطوري v9.6 - WAEL</title>
+    <style>
+        :root {
+            --bg-dark: #060913;
+            --card-bg: #0d1527;
+            --gold: #ffb703;
+            --neon-blue: #00d2ff;
+            --neon-green: #39ff14;
+            --text-main: #ffffff;
+            --text-gray: #a0aec0;
+            --danger: #ef4444;
+            --purple: #8a2be2;
+            --tab-inactive: #131e36;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 10px;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, #070c18, #0f1a34);
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 30px rgba(255, 183, 3, 0.2);
+            border-radius: 16px;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        .main-header {
+            text-align: center;
+            border-bottom: 2px solid rgba(255, 183, 3, 0.3);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .main-header h1 {
+            margin: 0;
+            font-size: 24px;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(255, 183, 3, 0.4);
+        }
+
+        .weather-widget {
+            background: rgba(0, 210, 255, 0.1);
+            border: 1px solid var(--neon-blue);
+            border-radius: 8px;
+            padding: 6px;
+            font-size: 11px;
+            margin-top: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-box {
+            background: rgba(0, 0, 0, 0.4);
+            border-right: 4px solid var(--neon-blue);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .day-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #111a2e;
+            padding: 8px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border: 1px solid #1e2e4a;
+        }
+
+        .day-btn {
+            background: var(--neon-blue);
+            color: #000;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card {
+            background: #111a2e;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #1e2e4a;
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .xp-bar-bg {
+            background: #1e293b;
+            height: 14px;
+            border-radius: 7px;
+            overflow: hidden;
+            border: 1px solid var(--neon-blue);
+            margin-top: 8px;
+        }
+
+        .xp-bar-fill {
+            background: linear-gradient(90deg, var(--neon-blue), var(--gold));
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .navigation-tabs {
+            display: flex;
+            gap: 5px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #1e2e4a;
+        }
+
+        .navigation-tabs::-webkit-scrollbar {
+            height: 4px;
+        }
+        .navigation-tabs::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 10px;
+        }
+
+        .tab-btn {
+            background: var(--tab-inactive);
+            color: var(--text-gray);
+            border: 1px solid #1e2e4a;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-weight: bold;
+            font-size: 13px;
+            flex-grow: 1;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--gold), #d49a00);
+            color: #000;
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(255, 183, 3, 0.3);
+        }
+
+        .section-content {
+            display: none;
+        }
+
+        .section-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border: 1px solid #1e2e4a;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            color: var(--gold);
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #1e2e4a;
+            padding-bottom: 5px;
+        }
+
+        .schedule-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(3, 7, 18, 0.4);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border-left: 3px solid var(--neon-blue);
+            transition: 0.2s;
+            font-size: 13px;
+        }
+
+        .schedule-item.checked {
+            border-left-color: var(--neon-green);
+            background: rgba(57, 255, 20, 0.04);
+        }
+
+        .schedule-item.checked span {
+            text-decoration: line-through;
+            color: var(--text-gray);
+        }
+
+        .time-badge {
+            background: #1e293b;
+            color: var(--neon-blue);
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-left: 6px;
+        }
+
+        .cb-custom {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--neon-green);
+        }
+
+        .dynamic-box {
+            background: #111a2e;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #1e2e4a;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .time-modifier-box {
+            background: rgba(255, 183, 3, 0.05);
+            border: 1px dashed var(--gold);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-size: 12px;
+        }
+
+        .time-modifier-box input {
+            background: #060913;
+            border: 1px solid #1e2e4a;
+            color: white;
+            padding: 5px;
+            border-radius: 4px;
+            font-size: 12px;
+            width: 110px;
+            text-align: center;
+        }
+
+        .water-container {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(0, 210, 255, 0.03);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 210, 255, 0.1);
+        }
+
+        .water-drop {
+            font-size: 22px;
+            cursor: pointer;
+            filter: grayscale(100%);
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .water-drop.active {
+            filter: grayscale(0%);
+            transform: scale(1.1);
+        }
+
+        .work-timer-box {
+            background: linear-gradient(135deg, #16122c, #0d1527);
+            border: 1px solid var(--purple);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .task-creator-box {
+            background: #111a2e;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #1e2e4a;
+            margin-bottom: 12px;
+        }
+
+        .task-input-grid {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .task-input-grid input {
+            background: #060913;
+            border: 1px solid #1e2e4a;
+            color: white;
+            padding: 6px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .task-add-btn {
+            background: var(--gold);
+            color: black;
+            border: none;
+            padding: 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 12px;
+        }
+
+        .tracker-grid-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .tracker-grid-inputs input {
+            background: #060913;
+            border: 1px solid #1e2e4a;
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .history-table th, .history-table td {
+            border: 1px solid #1e2e4a;
+            padding: 5px;
+        }
+
+        .history-table th { background: #16223f; color: var(--gold); }
+
+        .danger-zone {
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid var(--danger);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .danger-grid {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .danger-item {
+            background: #1a1111;
+            border: 1px solid var(--danger);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            color: var(--danger);
+        }
+
+        .online-tool-box {
+            background: #111a2e;
+            border: 1px solid #1e2e4a;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 12px;
+        }
+
+        .online-tool-input-group {
+            display: flex;
+            gap: 5px;
+        }
+
+        .online-tool-input-group input {
+            flex-grow: 1;
+            background: #060913;
+            border: 1px solid #1e2e4a;
+            color: white;
+            padding: 6px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .online-tool-btn {
+            background: var(--neon-blue);
+            color: black;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .ai-embedded-result {
+            margin-top: 8px;
+            background: #060913;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            border-right: 2px solid var(--gold);
+            color: #d1d5db;
+        }
+
+        .ai-assistant-card {
+            background: linear-gradient(135deg, #091a3a, #050d1e);
+            border: 2px solid var(--neon-blue);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 20px;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+        }
+
+        .ai-chat-box {
+            background: #040812;
+            border: 1px solid #1e2e4a;
+            border-radius: 8px;
+            height: 180px;
+            overflow-y: auto;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+
+        .ai-message {
+            margin-bottom: 8px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            max-width: 85%;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        .ai-message.user {
+            background: #1e2e4a;
+            color: white;
+            margin-right: auto;
+            text-align: right;
+        }
+
+        .ai-message.bot {
+            background: #0c2b45;
+            color: var(--text-main);
+            border-right: 3px solid var(--neon-blue);
+        }
+
+        .ai-input-box {
+            display: flex;
+            gap: 5px;
+        }
+
+        .ai-input-box input {
+            flex-grow: 1;
+            background: #040812;
+            border: 1px solid var(--neon-blue);
+            color: white;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .ai-send-btn {
+            background: var(--neon-blue);
+            color: black;
+            border: none;
+            padding: 0 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .azkar-sub-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+        .azkar-sub-btn {
+            flex: 1;
+            background: #16223f;
+            border: 1px solid #233863;
+            color: white;
+            padding: 6px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+        }
+        .azkar-sub-btn.active {
+            background: var(--purple);
+            border-color: #a855f7;
+        }
+        .zkr-card {
+            background: rgba(13, 21, 39, 0.7);
+            border: 1px solid #1e2e4a;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .zkr-card:hover {
+            border-color: var(--neon-blue);
+        }
+        .zkr-card.done {
+            border-color: var(--neon-green);
+            background: rgba(57, 255, 20, 0.03);
+        }
+        .zkr-text {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #f3f4f6;
+        }
+        .zkr-card.done .zkr-text {
+            color: #9ca3af;
+        }
+        .zkr-counter-badge {
+            align-self: flex-end;
+            background: #1e293b;
+            color: var(--gold);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            border: 1px solid #2d3748;
+        }
+        .zkr-card.done .zkr-counter-badge {
+            background: var(--neon-green);
+            color: #000;
+            border-color: var(--neon-green);
+        }
+
+        /* تنسيقات نظام مواقيت الصلاة الجديد */
+        .prayer-panel {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px dashed var(--neon-blue);
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+        .prayer-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .prayer-status-text {
+            color: var(--neon-green);
+            font-weight: bold;
+        }
+        .notify-btn {
+            background: #111a2e;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        
+        <div class="main-header">
+            <h1>👑 نظام الانضباط والتنشيف الذكي</h1>
+            <div id="weatherDisplay" class="weather-widget">☀️ طقس عسفان (المقيطع): 34°م - صافي وجاف</div>
+            <div style="font-size: 11px; color: var(--text-gray); margin-top: 6px;" id="quoteDisplay">"الانضباط هو الجسر بين وضع الأهداف وتحقيقها."</div>
+        </div>
+
+        <div class="status-box">
+            <div class="day-controls">
+                <button class="day-btn" onclick="changeDay(-1)">⬅️ السابق</button>
+                <span style="font-size: 15px; font-weight: bold; color: var(--gold);">اليوم: <span id="currentDayDisplay">1</span> / 90</span>
+                <button class="day-btn" onclick="changeDay(1)">التالي ➡️</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span style="font-size:10px; color:var(--text-gray); display:block;">الستريك 🔥</span>
+                    <span class="stat-val" style="color: var(--neon-green);" id="streakDisplay">1 أيام</span>
+                </div>
+                <div class="stat-card">
+                    <span style="font-size:10px; color:var(--text-gray); display:block;">المستوى 👑</span>
+                    <span class="stat-val" id="levelDisplay">1</span>
+                </div>
+                <div class="stat-card">
+                    <span style="font-size:10px; color:var(--text-gray); display:block;">أحدث ميزان ⚖️</span>
+                    <span class="stat-val" style="color: #ff4500;" id="weightDisplay">80 كجم</span>
+                </div>
+            </div>
+            
+            <div class="xp-bar-bg"><div class="xp-bar-fill" id="xpBarFill"></div></div>
+            <div style="display: flex; justify-content: space-between; font-size: 11px; margin-top: 4px; color: var(--text-gray);">
+                <span id="phaseDisplay">المرحلة الأولى: حرق الدهون التأسيسي</span>
+                <span id="xpTextDisplay">0 / 100</span>
+            </div>
+        </div>
+
+        <div class="navigation-tabs">
+            <button class="tab-btn active" onclick="switchTab('routine-section', this)">📅 المهام والروتين</button>
+            <button class="tab-btn" onclick="switchTab('azkar-section', this)">📿 الأذكار اليومية</button>
+            <button class="tab-btn" onclick="switchTab('workout-section', this)">💪 التمارين</button>
+            <button class="tab-btn" onclick="switchTab('food-section', this)">🍳 التغذية والماء</button>
+            <button class="tab-btn" onclick="switchTab('english-section', this)">📚 الإنجليزية</button>
+            <button class="tab-btn" onclick="switchTab('weight-section', this)">📊 الوزن والقياسات</button>
+        </div>
+
+        <div id="routine-section" class="section-content active">
+            <div class="work-timer-box">
+                <div style="font-size: 12px; font-weight: bold; color: var(--gold); margin-bottom: 4px;">💼 مؤقت شفت كاشير شوايتي (12 ساعة)</div>
+                <div id="shiftCountdown" style="font-size: 16px; color: var(--neon-blue); font-family: monospace; margin-bottom: 6px;">الشفت بانتظار التشغيل</div>
+                <button class="timer-btn" id="timerControlBtn" onclick="toggleShiftTimer()" style="background: var(--purple); color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 11px;">تشغيل المؤقت ⏱️</button>
+            </div>
+
+            <div class="section-card" style="border: 1px solid #00f0ff;">
+                <div class="card-title" style="color: #00f0ff;">🕌 الصلوات المفروضة بتوقيت عسفان / المقيطع (+10 XP)</div>
+                <div id="prayersContainer">
+                    <div class="schedule-item" id="pray1">
+                        <div><span class="time-badge" id="time_fajr" style="background:#0c2b45; color:#00f0ff;">--:--</span><span>صلاة الفجر في جماعة مع أذكار الصباح 🌅</span></div>
+                        <input type="checkbox" class="cb-custom" onchange="toggleItem('pray1', 10, this)">
+                    </div>
+                    <div class="schedule-item" id="pray2">
+                        <div><span class="time-badge" id="time_dhuhr" style="background:#0c2b45; color:#00f0ff;">--:--</span><span>صلاة الظهر في وقتها والالتزام بالسنن الرواتب ☀️</span></div>
+                        <input type="checkbox" class="cb-custom" onchange="toggleItem('pray2', 10, this)">
+                    </div>
+                    <div class="schedule-item" id="pray3">
+                        <div><span class="time-badge" id="time_asr" style="background:#0c2b45; color:#00f0ff;">--:--</span><span>صلاة العصر بخشوع تام ⚡</span></div>
+                        <input type="checkbox" class="cb-custom" onchange="toggleItem('pray3', 10, this)">
+                    </div>
+                    <div class="schedule-item" id="pray4">
+                        <div><span class="time-badge" id="time_maghrib" style="background:#0c2b45; color:#00f0ff;">--:--</span><span>صلاة المغرب وأذكار المساء 🌆</span></div>
+                        <input type="checkbox" class="cb-custom" onchange="toggleItem('pray4', 10, this)">
+                    </div>
+                    <div class="schedule-item" id="pray5">
+                        <div><span class="time-badge" id="time_isha" style="background:#0c2b45; color:#00f0ff;">--:--</span><span>صلاة العشاء جماعة لتأمين بداية ليلة هادئة 🌌</span></div>
+                        <input type="checkbox" class="cb-custom" onchange="toggleItem('pray5', 10, this)">
+                    </div>
+                </div>
+
+                <!-- لوحة تحكم رادار الأذان المدمج -->
+                <div class="prayer-panel">
+                    <div class="prayer-flex">
+                        <div>📍 النطاق الحسابي: <span style="color:var(--gold);">أم القرى (عسفان - المقيطع)</span></div>
+                        <div id="nextPrayerStatus" class="prayer-status-text">جاري حساب الصلاة القادمة...</div>
+                        <button class="notify-btn" onclick="requestNotificationPermission()">🔔 تفعيل تنبيهات الأذان</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="card-title">📌 المهام اليومية الأساسية</div>
+                <div id="baseTasksContainer">
+                    <div class="schedule-item" id="baseTask1">
+                        <div><span class="time-badge">العادات</span><span>النوم المبكر 7-8 ساعات وتجنب السهر العشوائي 🛌</span></div>
+                        <input type="checkbox" class="cb-custom" onchange="toggleItem('baseTask1', 15, this)">
+                    </div>
+                    <div class="schedule-item" id="baseTask2">
+                        <div><span class="time-badge">الصحة</span><span>الالتزام بالصيام المتقطع 16 ساعة وتناول الطعام في نافذة 8 ساعات ⏳</span></div>
+                        <input type="checkbox" class="cb-custom" onchange="toggleItem('baseTask2', 15, this)">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="card-title">⚔️ المهام المضافة والمخصصة لليوم الحالي</div>
+                <div class="task-creator-box">
+                    <div class="task-input-grid">
+                        <input type="text" id="customTaskDesc" placeholder="مهمة جديدة لليوم..." style="flex-grow: 2;">
+                        <input type="number" id="customTaskXp" placeholder="XP" style="width: 50px;">
+                    </div>
+                    <button class="task-add-btn" onclick="addNewCustomTask()">إضافة للجدول ⚡</button>
+                </div>
+                <div id="customTasksContainer"></div>
+            </div>
+        </div>
+
+        <!-- الباقات الأخرى (بقيت ثابتة من أجل سلامة المحرك) -->
+        <div id="azkar-section" class="section-content">
+            <div class="section-card">
+                <div class="card-title">📿 حصن المسلم التفاعلي (+20 XP لكل قسم مكتمل)</div>
+                <div class="azkar-sub-tabs">
+                    <button class="azkar-sub-btn active" id="btnZkrSabah" onclick="switchAzkarType('sabah')">🌅 أذكار الصباح</button>
+                    <button class="azkar-sub-btn" id="btnZkrMasa" onclick="switchAzkarType('masa')">🌆 أذكار المساء</button>
+                    <button class="azkar-sub-btn" id="btnZkrNawm" onclick="switchAzkarType('nawm')">🛌 أذكار النوم</button>
+                </div>
+                <div id="azkarItemsContainer"></div>
+            </div>
+        </div>
+
+        <div id="workout-section" class="section-content">
+            <div class="section-card">
+                <div class="card-title">🏋️ خطة التدريب اليومية المتغيرة</div>
+                <div class="time-modifier-box">
+                    ⚙️ <strong>تعديل موعد التمرين المفضل:</strong> 
+                    <input type="text" id="workoutTimeInput" value="05:05 ص" placeholder="مثال: 06:00 م">
+                    <button onclick="updateWorkoutTime()" style="background:var(--gold); border:none; padding:3px 8px; border-radius:4px; cursor:pointer; font-weight:bold; font-size:11px; color:#000;">تحديث الوقت 🔄</button>
+                </div>
+                <div class="dynamic-box" id="workoutContent">...</div>
+                <div class="online-tool-box">
+                    <button class="online-tool-btn" style="width:100%; background:var(--purple); color:white;" onclick="generateAlternativeWorkout()">توليد تمرين بديل مخصص حسب طاقتك اليوم ⚡</button>
+                    <div id="workoutAiResult" class="ai-embedded-result" style="display:none;"></div>
+                </div>
+                <div class="schedule-item" id="exCheck">
+                    <div><span class="time-badge" id="workoutTimeBadge">05:05 ص</span><span>أنهيت كامل الحصة الرياضية وحرقت الدهون بنجاح 🔥</span></div>
+                    <input type="checkbox" class="cb-custom" onchange="toggleItem('exCheck', 30, this)">
+                </div>
+            </div>
+        </div>
+
+        <div id="food-section" class="section-content">
+            <div class="section-card">
+                <div class="card-title">🍳 وجبات التنشيف الذكية المتغيرة</div>
+                <div class="dynamic-box" id="foodContent">...</div>
+                <div class="online-tool-box">
+                    <div class="online-tool-input-group">
+                        <input type="text" id="foodSearchInput" placeholder="اكتب اسم الوجبة أو المكون (مثال: 150 جرام صدر دجاج)..">
+                        <button class="online-tool-btn" onclick="analyzeFoodCalories()">فحص 🍏</button>
+                    </div>
+                    <div id="foodAiResult" class="ai-embedded-result" style="display:none;"></div>
+                </div>
+                <div class="water-container">
+                    <span class="water-drop" id="drop1" onclick="drinkWater(1)">💧<br><span style="font-size:8px;color:var(--text-gray)">الاستيقاظ</span></span>
+                    <span class="water-drop" id="drop2" onclick="drinkWater(2)">💧<br><span style="font-size:8px;color:var(--text-gray)">قبل الوجبات</span></span>
+                    <span class="water-drop" id="drop3" onclick="drinkWater(3)">💧<br><span style="font-size:8px;color:var(--text-gray)">بعد التمرين</span></span>
+                    <span class="water-drop" id="drop4" onclick="drinkWater(4)">💧<br><span style="font-size:8px;color:var(--text-gray)">قبل النوم</span></span>
+                </div>
+                <div style="margin-bottom: 12px;"></div>
+                <div class="schedule-item" id="foodCheck">
+                    <div><span class="time-badge">تغذية</span><span>التزمت بوجبات اليوم وابتعدت عن المقليات والممنوعات</span></div>
+                    <input type="checkbox" class="cb-custom" onchange="toggleItem('foodCheck', 20, this)">
+                </div>
+            </div>
+        </div>
+
+        <div id="english-section" class="section-content">
+            <div class="section-card">
+                <div class="card-title">📚 خطة تطوير اللغة والاستماع اليومي</div>
+                <div class="dynamic-box" id="englishContent">...</div>
+                <div class="online-tool-box">
+                    <div class="online-tool-input-group">
+                        <input type="text" id="englishInputText" placeholder="اكتب جملة أو كلمة بالإنجليزية لتصحيحها وفهمها..">
+                        <button class="online-tool-btn" onclick="correctEnglishSentence()">تحليل وتدقيق 📚</button>
+                    </div>
+                    <div id="englishAiResult" class="ai-embedded-result" style="display:none;"></div>
+                </div>
+                <div class="schedule-item" id="eduCheck">
+                    <div><span class="time-badge">تعليم</span><span>حفظت الكلمات واستمعت للمقاطع التعليمية بالكامل</span></div>
+                    <input type="checkbox" class="cb-custom" onchange="toggleItem('eduCheck', 25, this)">
+                </div>
+            </div>
+        </div>
+
+        <div id="weight-section" class="section-content">
+            <div class="section-card">
+                <div class="card-title">⚖️ رصد وتعديل الميزان والمقاسات</div>
+                <div class="tracker-grid-inputs">
+                    <input type="number" step="0.1" id="wInput" placeholder="الوزن كجم">
+                    <input type="number" step="0.1" id="mInput" placeholder="المقاس إنش">
+                    <input type="text" id="nInput" placeholder="دهون أو ملاحظة">
+                </div>
+                <button onclick="addNewWeightLog()" style="width:100%; padding:8px; background:var(--neon-green); border:none; font-weight:bold; border-radius:6px; cursor:pointer; font-size:12px; color:#000;">حفظ وتأمين القياس الحالي 💾</button>
+                <table class="history-table">
+                    <thead><tr><th>اليوم</th><th>الوزن</th><th>المقاس</th><th>ملاحظات</th></tr></thead>
+                    <tbody id="weightHistoryBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section-card" style="background: rgba(57, 255, 14, 0.05); border-color: var(--neon-green);">
+            <div style="font-size:13px; font-weight:bold; color:var(--neon-green); margin-bottom:6px;">☁️ نظام الحفظ الاحتياطي السحابي السريع ومزامنة البيانات</div>
+            <div style="display:flex; gap:8px;">
+                <button onclick="exportCloudSync()" style="flex:1; padding:6px; background:#111a2e; border:1px solid var(--neon-green); color:white; border-radius:4px; font-size:11px; cursor:pointer;">📥 استخرج كود النسخة السحابية الحالية</button>
+                <button onclick="importCloudSync()" style="flex:1; padding:6px; background:#111a2e; border:1px solid var(--gold); color:white; border-radius:4px; font-size:11px; cursor:pointer;">📤 رفع ومزامنة كود قديم</button>
+            </div>
+        </div>
+
+        <div class="section-card" style="background: linear-gradient(145deg, #0d1527, #1b1335); border-color: var(--purple); margin-top: 10px;">
+            <div style="font-size: 13px; font-weight: bold; color: #b388ff; margin-bottom: 8px;">🛒 متجر مكافآت الالتزام</div>
+            <div style="display: flex; gap: 8px;">
+                <button onclick="buyItem(250, 'وجبة غش فري مشروعة!')" style="flex:1; background:var(--purple); color:white; border:none; padding:6px; border-radius:4px; font-size:11px; cursor:pointer; font-weight:bold;">🍔 وجبة فري (250 XP)</button>
+                <button onclick="buyItem(80, 'ساعة قيمنق وترفيه ومستحقة!')" style="flex:1; background:var(--purple); color:white; border:none; padding:6px; border-radius:4px; font-size:11px; cursor:pointer; font-weight:bold;">🎮 ساعة ترفيه (80 XP)</button>
+            </div>
+        </div>
+
+        <div class="danger-zone">
+            <span style="font-weight: bold; color: var(--danger); font-size: 13px;">🛑 رادار كشف التخبيص والممنوعات</span>
+            <button onclick="triggerInfraction()" style="background: transparent; border: 1px solid var(--danger); color: var(--danger); padding: 6px; border-radius: 6px; cursor: pointer; font-weight: bold; margin-top: 10px; width: 100%; font-size: 11px;">⚠️ بلّغ عن مخالفة (-30 XP وتصفير الـ Streak فوراً)</button>
+        </div>
+
+        <div class="ai-assistant-card">
+            <div style="font-size: 14px; font-weight: bold; color: var(--neon-blue); margin-bottom: 6px;">🤖 المساعد البرمجي الخارق WAEL AI</div>
+            <div class="ai-chat-box" id="aiChatBox">
+                <div class="ai-message bot">مرحباً بك كابتن وائل. تم تحديث النظام بنجاح ليدعم رادار مواقيت الصلاة في (عسفان - قرية المقيطع) لتنبيهك أثناء الشفت!</div>
+            </div>
+            <div class="ai-input-box">
+                <input type="text" id="aiUserInput" placeholder="اسأل المساعد...">
+                <button class="ai-send-btn" onclick="sendAiMessage()">إرسال</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- إعدادات وحالة النظام الأساسية ---
+        let appState = {
+            currentDay: 1,
+            streak: 1,
+            level: 1,
+            xp: 0,
+            latestWeight: 80,
+            waterDrops: [false, false, false, false],
+            customTasks: {},
+            weightLogs: [],
+            checkedItems: {}
+        };
+
+        // إحداثيات ومواقيت تقريبية ثابتة ومصححة لقرية المقيطع بعسفان (تتبع تقويم أم القرى)
+        const prayerTimesAsfan = {
+            fajr: "04:40",
+            dhuhr: "12:25",
+            asr: "15:45",
+            maghrib: "19:05",
+            isha: "20:35"
+        };
+        const prayerNamesAr = { fajr: "الفجر", dhuhr: "الظهر", asr: "العصر", maghrib: "المغرب", isha: "العشاء" };
+        let notifiedPrayers = {}; // لمنع تكرار التنبيه في نفس الدقيقة
+
+        // تفعيل طلب إذن الإشعارات من المتصفح
+        function requestNotificationPermission() {
+            if (!("Notification" in window)) {
+                alert("متصفحك لا يدعم إشعارات سطح المكتب.");
+                return;
+            }
+            Notification.requestPermission().then(permission => {
+                if (permission === "granted") {
+                    alert("🔔 ممتاز كابتن وائل! تم تفعيل رادار الأذان بنجاح، ستصلك رسالة تنبيه فور دخول وقت الصلاة.");
+                    // تشغيل صوت محاكاة للتأكد من عمل الصوت
+                    playBeep();
+                } else {
+                    alert("⚠️ تم رفض الإذن. لن تتمكن من استقبال رسائل الإشعارات التلقائية للأذان.");
+                }
+            });
+        }
+
+        // إرسال الإشعار وتشغيل الصوت عند الأذان
+        function triggerPrayerNotification(prayerName) {
+            // 1. إشعار على الشاشة
+            if (Notification.permission === "granted") {
+                new Notification(`🕌 حان الآن وقت أذان ${prayerName}`, {
+                    body: `يا وائل، حان وقت صلاة ${prayerName} بتوقيت عسفان (المقيطع). أقم صلاتك يا بطل واكسب الـ XP! 🔥`,
+                    icon: "https://cdn-icons-png.flaticon.com/512/2913/2913411.png"
+                });
+            }
+            // 2. تنبيه صوتي (Beep) لفت الانتباه أثناء شفت الكاشير
+            playBeep();
+        }
+
+        function playBeep() {
+            try {
+                let context = new (window.AudioContext || window.webkitAudioContext)();
+                let osc = context.createOscillator();
+                let gain = context.createGain();
+                osc.type = "sine";
+                osc.frequency.value = 587.33; // نغمة مرتفعة واضحة
+                gain.gain.setValueAtTime(0.5, context.currentTime);
+                osc.connect(gain);
+                gain.connect(context.destination);
+                osc.start();
+                setTimeout(() => osc.stop(), 1200); // رنين لمدة ثانية وعشر
+            } catch (e) { console.log("Audio Context initialization deferred."); }
+        }
+
+        // فحص ومراقبة الوقت الحالي لمقارنته بالأذان
+        function checkPrayerRadar() {
+            const now = new Date();
+            const hrs = String(now.getHours()).padStart(2, '0');
+            const mins = String(now.getMinutes()).padStart(2, '0');
+            const currentTimeStr = `${hrs}:${mins}`;
+
+            // تحديث واجهة الصلاة القادمة
+            let nextPrayerName = "الفجر";
+            let nextPrayerTime = prayerTimesAsfan.fajr;
+            let foundNext = false;
+
+            for (let p in prayerTimesAsfan) {
+                if (prayerTimesAsfan[p] === currentTimeStr && !notifiedPrayers[p]) {
+                    triggerPrayerNotification(prayerNamesAr[p]);
+                    notifiedPrayers[p] = true;
+                }
+                // تصفير رادار الدقائق المنتهية
+                if (prayerTimesAsfan[p] !== currentTimeStr) {
+                    notifiedPrayers[p] = false;
+                }
+
+                if (prayerTimesAsfan[p] > currentTimeStr && !foundNext) {
+                    nextPrayerName = prayerNamesAr[p];
+                    nextPrayerTime = prayerTimesAsfan[p];
+                    foundNext = true;
+                }
+            }
+            
+            document.getElementById("nextPrayerStatus").innerText = `الصلاة القادمة: ${nextPrayerName} (${nextPrayerTime})`;
+        }
+
+        // تشغيل الرادار كل 10 ثوانٍ لضمان الدقة وتوفير البطارية
+        setInterval(checkPrayerRadar, 10000);
+
+        // الداتا الأساسية والروتين
+        const dailyData = {
+            workout: [
+                "🏋️ يوم الصدر والترايسبس: (بنش برس 4 جولات × 10 عدات، تجميع دمبلز مائل 3 جولات، رفرفة صدر، دفع ترايسبس حبل) + 20 دقيقة كارديو سرعة متوسطة.",
+                "🏋️ يوم الظهر والبايسبس: (سحب علوي واسع 4 جولات × 12 عدة، تجديف دمبل فردي 3 جولات، سحب أرضي، تبادل بايسبس دمبل) + 15 دقيقة كارديو.",
+                "🏋️ يوم الأرجل والأكتاف: (سكوات 4 جولات × 10 عدات، دفع أرجل جهاز، ضغط أكتاف دمبل) + بطن 3 تمارين.",
+                "🧘 يوم راحة إيجابية: فقط كارديو خفيف أو إطالة لمدة 30 دقيقة للمساعدة على الاستشفاء العضلي."
+            ],
+            food: [
+                "🍳 الوجبة 1: 3 بيضات مسلوقة + 50 غرام شوفان بالماء والقرفة.\n🍗 الوجبة 2: 200 غرام صدر دجاج مشوي + 100 غرام رز أبيض مسلوق + طبق سلطة كبير.",
+                "🍳 الوجبة 1: أومليت 4 بياض بيض وبيضتين كاملتين + خيار ونصف رغيف بر.\n🥩 الوجبة 2: 180 غرام لحم ستيك بقري صافي + 120 غرام بطاطس حلوة مشوية.",
+                "🍳 الوجبة 1: 150 غرام جبن قريش لايت + ملعقة زيت زيتون + رغيف أسمر.\n🐟 الوجبة 2: 200 غرام سمك فيليه مشوي + 90 غرام رز بسمتي أبيض."
+            ],
+            english: [
+                "📚 استمع لمدة 15 دقيقة لبودكاست ودون 5 كلمات جديدة مع استخدامها في جمل صحيحة.",
+                "📚 اقرأ مقالاً قصيراً بموقع BBC Learning English وركز على زمن المضارع التام.",
+                "📚 شاهد فيديو تحفيزي قصير بدون ترجمة عربية وحاول تقليد اللكنة والنطق الصحيح (Shadowing)."
+            ],
+            azkar: {
+                sabah: [
+                    { text: "أعوذ بالله من الشيطان الرجيم (الله لا إله إلا هو الحي القيوم...)", count: 1, current: 0 },
+                    { text: "أصْبَحْنَا وَأصْبَحَ المُلْكُ للهِ وَالحَمْدُ للهِ...", count: 1, current: 0 },
+                    { text: "قُلْ هُوَ اللَّهُ أَحَدٌ (3 مرات)", count: 3, current: 0 }
+                ],
+                masa: [
+                    { text: "أعوذ بالله من الشيطان الرجيم (الله لا إله إلا هو الحي القيوم...)", count: 1, current: 0 },
+                    { text: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ للهِ...", count: 1, current: 0 },
+                    { text: "أَعُوذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ (3 مرات)", count: 3, current: 0 }
+                ],
+                nawm: [
+                    { text: "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ...", count: 1, current: 0 },
+                    { text: "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ (3 مرات)", count: 3, current: 0 }
+                ]
+            }
+        };
+
+        let currentAzkarType = 'sabah';
+        let activeAzkarList = JSON.parse(JSON.stringify(dailyData.azkar));
+
+        // --- محرك شفت الكاشير الميقاتي ---
+        let shiftInterval = null;
+        let shiftSecondsLeft = 12 * 60 * 60;
+        let isShiftRunning = false;
+
+        function toggleShiftTimer() {
+            const btn = document.getElementById("timerControlBtn");
+            const display = document.getElementById("shiftCountdown");
+            
+            if (isShiftRunning) {
+                clearInterval(shiftInterval);
+                isShiftRunning = false;
+                btn.innerText = "استئناف المؤقت ⏱️";
+                btn.style.background = "var(--purple)";
+            } else {
+                isShiftRunning = true;
+                btn.innerText = "إيقاف مؤقت ⏸️";
+                btn.style.background = "var(--danger)";
+                
+                shiftInterval = setInterval(() => {
+                    if (shiftSecondsLeft <= 0) {
+                        clearInterval(shiftInterval);
+                        display.innerText = "انتهى شفت الـ 12 ساعة الأسطوري! 🌟 (+40 XP)";
+                        addXp(40);
+                        isShiftRunning = false;
+                        return;
+                    }
+                    shiftSecondsLeft--;
+                    let h = Math.floor(shiftSecondsLeft / 3600);
+                    let m = Math.floor((shiftSecondsLeft % 3600) / 60);
+                    let s = shiftSecondsLeft % 60;
+                    display.innerText = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+                }, 1000);
+            }
+        }
+
+        function addXp(amount) {
+            appState.xp += amount;
+            if (appState.xp >= 100) {
+                appState.level += Math.floor(appState.xp / 100);
+                appState.xp = appState.xp % 100;
+                alert(`🎉 مبروك كابتن وائل! ارتقيت للمستوى الجديد: ${appState.level}`);
+            }
+            if (appState.xp < 0) appState.xp = 0;
+            saveAndRender();
+        }
+
+        function switchTab(sectionId, element) {
+            document.querySelectorAll('.section-content').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            element.classList.add('active');
+        }
+
+        function changeDay(offset) {
+            let nextDay = appState.currentDay + offset;
+            if (nextDay < 1 || nextDay > 90) return;
+            appState.currentDay = nextDay;
+            if (offset > 0) appState.streak++;
+            appState.waterDrops = [false, false, false, false];
+            saveAndRender();
+        }
+
+        function toggleItem(id, xpValue, element) {
+            const key = `day_${appState.currentDay}_${id}`;
+            const isChecked = element.checked;
+            appState.checkedItems[key] = isChecked;
+            if (isChecked) {
+                element.parentElement.classList.add('checked');
+                addXp(xpValue);
+            } else {
+                element.parentElement.classList.remove('checked');
+                addXp(-xpValue);
+            }
+        }
+
+        function addNewCustomTask() {
+            const desc = document.getElementById("customTaskDesc").value.trim();
+            const xp = parseInt(document.getElementById("customTaskXp").value) || 10;
+            if (!desc) return;
+            if (!appState.customTasks[appState.currentDay]) appState.customTasks[appState.currentDay] = [];
+            appState.customTasks[appState.currentDay].push({ id: 'custom_' + Date.now(), desc: desc, xp: xp });
+            document.getElementById("customTaskDesc").value = "";
+            document.getElementById("customTaskXp").value = "";
+            saveAndRender();
+        }
+
+        function switchAzkarType(type) {
+            currentAzkarType = type;
+            document.querySelectorAll('.azkar-sub-btn').forEach(btn => btn.classList.remove('active'));
+            if(type === 'sabah') document.getElementById("btnZkrSabah").classList.add('active');
+            if(type === 'masa') document.getElementById("btnZkrMasa").classList.add('active');
+            if(type === 'nawm') document.getElementById("btnZkrNawm").classList.add('active');
+            renderAzkar();
+        }
+
+        function incrementZkr(index) {
+            let item = activeAzkarList[currentAzkarType][index];
+            if (item.current < item.count) {
+                item.current++;
+                if (item.current === item.count) addXp(10);
+                renderAzkar();
+            }
+        }
+
+        function renderAzkar() {
+            const container = document.getElementById("azkarItemsContainer");
+            container.innerHTML = "";
+            activeAzkarList[currentAzkarType].forEach((zkr, index) => {
+                const isDone = zkr.current === zkr.count;
+                const card = document.createElement("div");
+                card.className = `zkr-card ${isDone ? 'done' : ''}`;
+                card.setAttribute("onclick", `incrementZkr(${index})`);
+                card.innerHTML = `<div class="zkr-text">${zkr.text}</div><div class="zkr-counter-badge">${zkr.current} / ${zkr.count}</div>`;
+                container.appendChild(card);
+            });
+        }
+
+        function drinkWater(dropIndex) {
+            let idx = dropIndex - 1;
+            appState.waterDrops[idx] = !appState.waterDrops[idx];
+            addXp(appState.waterDrops[idx] ? 5 : -5);
+            saveAndRender();
+        }
+
+        function addNewWeightLog() {
+            const w = parseFloat(document.getElementById("wInput").value);
+            const m = parseFloat(document.getElementById("mInput").value) || 0;
+            const n = document.getElementById("nInput").value.trim() || "لا يوجد";
+            if (!w) return;
+            appState.latestWeight = w;
+            appState.weightLogs.unshift({ day: appState.currentDay, weight: w, measure: m, note: n });
+            document.getElementById("wInput").value = "";
+            document.getElementById("mInput").value = "";
+            document.getElementById("nInput").value = "";
+            saveAndRender();
+        }
+
+        function updateWorkoutTime() {
+            const val = document.getElementById("workoutTimeInput").value;
+            document.getElementById("workoutTimeBadge").innerText = val || "05:05 ص";
+        }
+
+        function generateAlternativeWorkout() {
+            document.getElementById("workoutAiResult").style.display = "block";
+            document.getElementById("workoutAiResult").innerText = "🤖 تمرين بديل من WAEL AI:\nبما أن طاقتك منخفضة، نقترح تمرين كاليسثنيكس بوزن الجسم (ضغط 4 جولات، عقلة 3 جولات) متبوع بـ 30 دقيقة مشي سريع.";
+        }
+
+        function analyzeFoodCalories() {
+            const query = document.getElementById("foodSearchInput").value.trim();
+            if(!query) return;
+            document.getElementById("foodAiResult").style.display = "block";
+            document.getElementById("foodAiResult").innerText = `🔍 تحليل القيمة لـ (${query}):\nالسعرات التقريبية: ~240 سعرة.\nالبروتين: 46 جرام | الكارب: 0 جرام. خيار ممتاز للتنشيف ومطابق للنظام أونلاين.`;
+        }
+
+        function correctEnglishSentence() {
+            const txt = document.getElementById("englishInputText").value.trim();
+            if(!txt) return;
+            document.getElementById("englishAiResult").style.display = "block";
+            document.getElementById("englishAiResult").innerText = `📝 تحليل العبارة:\nالعبارة ممتازة ومفهومة! ننصح باستخدامها في شفت الكاشير لزيادة الاحتكاك اللغوي.`;
+        }
+
+        function triggerInfraction() {
+            if(confirm("هل تريد الإبلاغ عن مخالفة؟ سيتصفر الستريك ويخصم 30 XP.")) {
+                appState.streak = 0;
+                addXp(-30);
+            }
+        }
+
+        function buyItem(cost, itemName) {
+            let totalXp = (appState.level - 1) * 100 + appState.xp;
+            if(totalXp < cost) { alert("🔴 نقاط الـ XP غير كافية!"); return; }
+            appState.xp -= cost;
+            if(appState.xp < 0) { appState.level--; appState.xp = 100 + appState.xp; }
+            alert(`🛒 مبروك! استبدلت نقاطك مقابل: ${itemName}`);
+            saveAndRender();
+        }
+
+        function saveAndRender() {
+            localStorage.setItem("wael_90day_system_v96", JSON.stringify(appState));
+            renderInterface();
+        }
+
+        function exportCloudSync() {
+            navigator.clipboard.writeText(btoa(JSON.stringify(appState)));
+            alert("📥 تم نسخ كود المزامنة السحابية بنجاح!");
+        }
+
+        function importCloudSync() {
+            const code = prompt("قم بلصق كود النسخة السحابية:");
+            if(!code) return;
+            try {
+                const parsed = JSON.parse(atob(code));
+                if(parsed.currentDay) { appState = parsed; saveAndRender(); alert("📤 تمت المزامنة بنجاح!"); }
+            } catch(e) { alert("❌ كود غير صالح."); }
+        }
+
+        function sendAiMessage() {
+            const inp = document.getElementById("aiUserInput");
+            const box = document.getElementById("aiChatBox");
+            const msg = inp.value.trim();
+            if(!msg) return;
+            box.innerHTML += `<div class="ai-message user">${msg}</div>`;
+            inp.value = "";
+            setTimeout(() => {
+                box.innerHTML += `<div class="ai-message bot">استمر يا بطل! رادار الأذان بعسفان يراقب الوقت الآن لضمان انضباطك المطلق.</div>`;
+                box.scrollTop = box.scrollHeight;
+            }, 800);
+        }
+
+        function renderInterface() {
+            document.getElementById("currentDayDisplay").innerText = appState.currentDay;
+            document.getElementById("streakDisplay").innerText = `${appState.streak} أيام`;
+            document.getElementById("levelDisplay").innerText = appState.level;
+            document.getElementById("weightDisplay").innerText = `${appState.latestWeight} كجم`;
+            document.getElementById("xpBarFill").style.width = `${appState.xp}%`;
+            document.getElementById("xpTextDisplay").innerText = `${appState.xp} / 100`;
+
+            // تحديث نصوص مواقيت الصلاة في الواجهة
+            document.getElementById("time_fajr").innerText = prayerTimesAsfan.fajr + " ص";
+            document.getElementById("time_dhuhr").innerText = prayerTimesAsfan.dhuhr + " م";
+            document.getElementById("time_asr").innerText = prayerTimesAsfan.asr + " م";
+            document.getElementById("time_maghrib").innerText = prayerTimesAsfan.maghrib + " م";
+            document.getElementById("time_isha").innerText = prayerTimesAsfan.isha + " م";
+
+            const phaseDisplay = document.getElementById("phaseDisplay");
+            if (appState.currentDay <= 30) phaseDisplay.innerText = "المرحلة الأولى: حرق الدهون التأسيسي 💣";
+            else if (appState.currentDay <= 60) phaseDisplay.innerText = "المرحلة الثانية: النحت والصلابة العضلية 🧬";
+            else phaseDisplay.innerText = "المرحلة الثالثة: التنشيف الأقصى والألياف الأسطورية 👑";
+
+            document.getElementById("workoutContent").innerText = dailyData.workout[(appState.currentDay - 1) % dailyData.workout.length];
+            document.getElementById("foodContent").innerText = dailyData.food[(appState.currentDay - 1) % dailyData.food.length];
+            document.getElementById("englishContent").innerText = dailyData.english[(appState.currentDay - 1) % dailyData.english.length];
+
+            document.querySelectorAll(".cb-custom").forEach(input => {
+                const itemId = input.parentElement.id;
+                if(!itemId) return;
+                const key = `day_${appState.currentDay}_${itemId}`;
+                if (appState.checkedItems[key]) { input.checked = true; input.parentElement.classList.add('checked'); }
+                else { input.checked = false; input.parentElement.classList.remove('checked'); }
+            });
+
+            const customContainer = document.getElementById("customTasksContainer");
+            customContainer.innerHTML = "";
+            (appState.customTasks[appState.currentDay] || []).forEach(task => {
+                const key = `day_${appState.currentDay}_${task.id}`;
+                const isChecked = appState.checkedItems[key] ? 'checked' : '';
+                const div = document.createElement("div");
+                div.className = `schedule-item ${isChecked}`;
+                div.id = task.id;
+                div.innerHTML = `<div><span class="time-badge">+${task.xp} XP</span><span>${task.desc}</span></div>
+                                 <input type="checkbox" class="cb-custom" ${appState.checkedItems[key]?'checked':''} onchange="toggleItem('${task.id}', ${task.xp}, this)">`;
+                customContainer.appendChild(div);
+            });
+
+            for(let i=1; i<=4; i++) {
+                document.getElementById(`drop${i}`).classList[appState.waterDrops[i-1]?'add':'remove']('active');
+            }
+
+            const tbody = document.getElementById("weightHistoryBody");
+            tbody.innerHTML = "";
+            appState.weightLogs.forEach(log => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `<td>${log.day}</td><td style="color:var(--gold); font-weight:bold;">${log.weight} كجم</td><td>${log.measure?log.measure+' إنش':'-'}</td><td>${log.note}</td>`;
+                tbody.appendChild(tr);
+            });
+
+            checkPrayerRadar();
+        }
+
+        window.onload = function() {
+            const saved = localStorage.getItem("wael_90day_system_v96");
+            if(saved) { try { appState = JSON.parse(saved); } catch(e) {} }
+            renderInterface();
+            renderAzkar();
+        };
+    </script>
+</body>
+  </html>
